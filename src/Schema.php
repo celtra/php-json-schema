@@ -1161,7 +1161,7 @@ class Schema extends JsonSchema implements MetaHolder, SchemaContract, HasDefaul
                 }
             }
 
-            if ($options->circularReferences->contains($data)) {
+            if ($options->circularReferences->offsetExists($data)) {
                 /** @noinspection PhpIllegalArrayKeyTypeInspection */
                 $path = $options->circularReferences[$data];
                 $result->{self::PROP_REF} = PointerUtil::getDataPointer($path, true);
